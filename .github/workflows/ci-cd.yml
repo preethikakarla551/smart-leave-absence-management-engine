@@ -1,0 +1,98 @@
+name: Smart Leave Engine CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  # List the exact Lambda function names (must match folder names in lambdas/ and AWS Lambda)
+  LAMBDA_FUNCTIONS: >
+    ApproveRejectHandler
+    CheckLeaveTimeout
+    EmployeeLoginLambda
+    GenerateApprovalLinkLambda
+    HandleApproval
+    SubmitLeaveRequest
+
+jobs:
+  build:
+    name: 1. Build Lambda Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package each Lambda function
+        run: |
+          mkdir -p artifacts
+          for fn in $LAMBDA_FUNCTIONS; do
+            echo "Packaging $fn..."
+            mkdir -p "build/$fn"
+            if [ -f "lambdas/$fn/requirements.txt" ]; then
+              pip install --target "build/$fn" -r "lambdas/$fn/requirements.txt"
+            fi
+            cp -r "lambdas/$fn/"* "build/$fn/"
+            (cd "build/$fn" && zip -qr "../../artifacts/${fn}.zip" .)
+          done
+
+      - name: Upload Lambda zip artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lambda-packages
+          path: artifacts/*.zip
+
+  test:
+    name: 2. Test Lambda Logic
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest boto3
+
+      - name: Run unit tests (blocks Deploy if any fail)
+        run: pytest -v
+
+  deploy:
+    name: 3. Deploy to AWS Lambda
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Lambda zip artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: lambda-packages
+          path: artifacts
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Update Lambda functions via AWS CLI
+        run: |
+          for fn in $LAMBDA_FUNCTIONS; do
+            echo "Deploying $fn to AWS Lambda..."
+            aws lambda update-function-code \
+              --function-name "$fn" \
+              --zip-file "fileb://artifacts/${fn}.zip"
+            aws lambda wait function-updated \
+              --function-name "$fn"
+          done

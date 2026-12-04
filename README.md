@@ -23,7 +23,11 @@ Smart Leave Engine brings employees, managers, and HR into one leave-management 
 
 The React frontend is hosted privately in Amazon S3 and served over HTTPS through CloudFront. Cognito provides sign-in, and the frontend sends Cognito ID tokens to API Gateway routes for backend data and actions.
 
-[![Smart Leave Engine CI/CD](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml)
+## CI/CD pipeline status
+
+<a href="https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml">
+  <img src="https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml/badge.svg?branch=main" alt="Smart Leave Engine CI/CD" />
+</a>
 
 ## What the project demonstrates
 

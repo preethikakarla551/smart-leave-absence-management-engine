@@ -16,6 +16,7 @@
 ![License](https://img.shields.io/badge/License-Educational%20project-0F766E?style=flat-square)
 
 </div>
+[![Smart Leave Engine CI/CD](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml)
 
 ## Project overview
 
@@ -165,7 +166,7 @@ npm.cmd run build
 
 Upload the **contents** of `build/` to the root of the private S3 bucket. Keep S3 Block Public Access enabled, use CloudFront Origin Access Control, set the default root object to `index.html`, require HTTPS, then invalidate `/*` after uploading.
 
-## Repository map
+## Repository maps
 
 ```text
 smart-leave-absence-management-engine/
@@ -185,6 +186,22 @@ smart-leave-absence-management-engine/
 │   └── index.js
 ├── .env.example
 └── README.md
+
+
+smart-leave-absence-management-engine/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml      # 3-stage GitHub Actions CI/CD pipeline
+├── cloudfront-s3/         # S3/CloudFront policy template
+├── docs/                  # Architecture, schemas, screenshots, ASL workflow
+├── lambdas/               # AWS Lambda function handlers
+├── public/
+├── src/                   # React frontend
+├── tests/                 # Automated pytest unit tests
+├── .env.example
+└── README.md
+
+
 ```
 
 See the [DynamoDB schema and quota rules](docs/dynamodb-schema.md) for the table keys, observed indexes, item attributes, and the fields that still need confirmation against the deployed tables.

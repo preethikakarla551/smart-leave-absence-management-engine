@@ -16,13 +16,14 @@
 ![License](https://img.shields.io/badge/License-Educational%20project-0F766E?style=flat-square)
 
 </div>
-[![Smart Leave Engine CI/CD](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml)
 
 ## Project overview
 
 Smart Leave Engine brings employees, managers, and HR into one leave-management workflow. Employees can review balances, submit leave, and track requests. Managers and HR review requests, while approved absences feed the team calendar and downloadable report.
 
 The React frontend is hosted privately in Amazon S3 and served over HTTPS through CloudFront. Cognito provides sign-in, and the frontend sends Cognito ID tokens to API Gateway routes for backend data and actions.
+
+[![Smart Leave Engine CI/CD](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/preethikakarla551/smart-leave-absence-management-engine/actions/workflows/ci-cd.yml)
 
 ## What the project demonstrates
 

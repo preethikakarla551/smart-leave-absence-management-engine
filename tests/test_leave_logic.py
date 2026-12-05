@@ -9,6 +9,9 @@ import pytest
 os.environ.setdefault("AWS_DEFAULT_REGION", "us-east-2")
 os.environ.setdefault("LEAVE_TABLE", "mock-leave-requests")
 os.environ.setdefault("BALANCE_TABLE", "mock-employee-balances")
+os.environ.setdefault("WORKFLOW_TASKS_TABLE", "mock-workflow-tasks")
+os.environ.setdefault("LEAVE_REQUESTS_TABLE", "mock-leave-requests")
+os.environ.setdefault("EMPLOYEES_TABLE", "mock-employees")
 
 LAMBDA_FUNCTIONS = [
     "ApproveRejectHandler",

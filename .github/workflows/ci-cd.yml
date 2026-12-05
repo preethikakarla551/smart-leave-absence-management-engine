@@ -6,6 +6,9 @@ on:
       - main
 
 env:
+  env:
+  HR_EMAIL: "hr@example.com"
+  LEAVE_DATE_LOCKS_TABLE: "LeaveDateLocks"
   # List the exact Lambda function names (must match folder names in lambdas/ and AWS Lambda)
   LAMBDA_FUNCTIONS: >
     ApproveRejectHandler

@@ -15,6 +15,8 @@ os.environ.setdefault("EMPLOYEES_TABLE", "mock-employees")
 os.environ.setdefault("WORKFLOW_TASKS_TABLE", "mock-workflow-tasks")
 os.environ.setdefault("SNS_TOPIC_ARN", "arn:aws:sns:us-east-2:123456789012:mock-topic")
 os.environ.setdefault("API_GATEWAY_URL", "https://example.execute-api.us-east-2.amazonaws.com")
+os.environ.setdefault("LEAVE_TYPE_CONFIG_TABLE", "mock-leave-type-config")
+os.environ.setdefault("SENDER_EMAIL", "noreply@example.com")
 
 LAMBDA_FUNCTIONS = [
     "ApproveRejectHandler",

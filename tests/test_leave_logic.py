@@ -8,10 +8,12 @@ import pytest
 # Dummy values so module-level os.environ lookups never fail or touch AWS
 os.environ.setdefault("AWS_DEFAULT_REGION", "us-east-2")
 os.environ.setdefault("LEAVE_TABLE", "mock-leave-requests")
+os.environ.setdefault("LEAVE_BALANCES_TABLE", "mock-leave-balances")
 os.environ.setdefault("BALANCE_TABLE", "mock-employee-balances")
-os.environ.setdefault("WORKFLOW_TASKS_TABLE", "mock-workflow-tasks")
-os.environ.setdefault("LEAVE_REQUESTS_TABLE", "mock-leave-requests")
 os.environ.setdefault("EMPLOYEES_TABLE", "mock-employees")
+os.environ.setdefault("WORKFLOW_TASKS_TABLE", "mock-workflow-tasks")
+os.environ.setdefault("SNS_TOPIC_ARN", "arn:aws:sns:us-east-2:123456789012:mock-topic")
+os.environ.setdefault("API_GATEWAY_URL", "https://example.execute-api.us-east-2.amazonaws.com")
 
 LAMBDA_FUNCTIONS = [
     "ApproveRejectHandler",

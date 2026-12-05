@@ -8,6 +8,7 @@ import pytest
 # Dummy values so module-level os.environ lookups never fail or touch AWS
 os.environ.setdefault("AWS_DEFAULT_REGION", "us-east-2")
 os.environ.setdefault("LEAVE_TABLE", "mock-leave-requests")
+os.environ.setdefault("LEAVE_REQUESTS_TABLE", "mock-leave-requests-table")
 os.environ.setdefault("LEAVE_BALANCES_TABLE", "mock-leave-balances")
 os.environ.setdefault("BALANCE_TABLE", "mock-employee-balances")
 os.environ.setdefault("EMPLOYEES_TABLE", "mock-employees")
